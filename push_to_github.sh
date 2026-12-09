@@ -14,6 +14,15 @@ gh repo create "${REPO_NAME}" --public --source=. --remote=origin --push \
   --description "Examples, n8n workflow and 28-column Shopify CSV samples for China wholesale (1688/Taobao/AliExpress) & Meituan/Dianping POI Apify Actors"
 
 gh repo edit "${REPO_NAME}" \
-  --add-topic "1688-scraper,taobao-scraper,aliexpress,shopify-csv,woocommerce,dropshipping,meituan,dianping,n8n-workflow,apify-actor"
+  --add-topic "1688-scraper" \
+  --add-topic "taobao-scraper" \
+  --add-topic "aliexpress" \
+  --add-topic "shopify-csv" \
+  --add-topic "woocommerce" \
+  --add-topic "dropshipping" \
+  --add-topic "meituan" \
+  --add-topic "dianping" \
+  --add-topic "n8n-workflow" \
+  --add-topic "apify-actor"
 
 echo "✅ Published public SEO sample repo with topics: ${REPO_NAME}"
