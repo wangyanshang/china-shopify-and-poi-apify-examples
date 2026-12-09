@@ -1,0 +1,109 @@
+{
+  "name": "1688 & Taobao Chinese Wholesale to English Shopify Draft Products",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b1a00001-0001-4000-8000-000000000001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/edgy_dock~china-shopify-importer/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"rawProducts\": [\n    {\n      \"offerId\": \"8899001122\",\n      \"sourceUrl\": \"https://detail.1688.com/offer/8899001122.html\",\n      \"title\": \"304不锈钢车载随行保温杯 大容量双层真空运动水杯 跨境专供\",\n      \"description\": \"食品级304不锈钢内胆，双层真空长效保温12小时，防漏硅胶圈，车载杯架通用。\",\n      \"category\": \"Drinkware & Tumblers\",\n      \"vendor\": \"永康精品杯壶厂\",\n      \"moq\": 2,\n      \"price\": 18.5,\n      \"variants\": [\n        {\n          \"skuId\": \"MATTE-BLK-500\",\n          \"option1Name\": \"颜色\",\n          \"option1Value\": \"磨砂黑\",\n          \"option2Name\": \"容量\",\n          \"option2Value\": \"500ml\",\n          \"costCny\": 18.5,\n          \"stock\": 120,\n          \"grams\": 320\n        },\n        {\n          \"skuId\": \"MATTE-BLK-750\",\n          \"option1Name\": \"颜色\",\n          \"option1Value\": \"磨砂黑\",\n          \"option2Name\": \"容量\",\n          \"option2Value\": \"750ml\",\n          \"costCny\": 23.0,\n          \"stock\": 85,\n          \"grams\": 410\n        }\n      ],\n      \"images\": [\n        \"https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=800\"\n      ]\n    }\n  ],\n  \"targetLanguage\": \"en\",\n  \"targetCurrency\": \"USD\",\n  \"cnyExchangeRate\": 0.14,\n  \"markupMultiplier\": 2.5,\n  \"shippingBuffer\": 3.0,\n  \"maxItems\": 20\n}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "b1a00001-0001-4000-8000-000000000002",
+      "name": "Run Apify China-to-Shopify Importer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $env.SHOPIFY_STORE_DOMAIN }}/admin/api/2024-10/products.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Shopify-Access-Token",
+              "value": "={{ $env.SHOPIFY_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ product: { title: $json.titleEn, body_html: $json.bodyHtmlEn, vendor: $json.vendor, product_type: $json.category, tags: $json.tags, status: 'draft', options: $json.variants && $json.variants.length ? [{ name: $json.variants[0].option1Name || 'Option 1' }, ...($json.variants[0].option2Name ? [{ name: $json.variants[0].option2Name }] : [])] : [], variants: ($json.variants || []).map(v => ({ option1: v.option1Value, ...(v.option2Value ? { option2: v.option2Value } : {}), price: String(v.shopifyPrice), compare_at_price: String(v.compareAtPrice), sku: v.skuId, inventory_quantity: v.stock, grams: v.grams })), images: ($json.images || []).map(src => ({ src })) } }) }}",
+        "options": {}
+      },
+      "id": "b1a00001-0001-4000-8000-000000000003",
+      "name": "Create Shopify Draft Product",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        820,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Run Apify China-to-Shopify Importer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify China-to-Shopify Importer": {
+      "main": [
+        [
+          {
+            "node": "Create Shopify Draft Product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c6f4b001-0001-4000-8000-000000000001",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

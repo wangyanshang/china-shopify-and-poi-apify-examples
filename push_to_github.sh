@@ -11,5 +11,9 @@ fi
 
 cd "${ROOT}"
 gh repo create "${REPO_NAME}" --public --source=. --remote=origin --push \
-  --description "Examples and 28-column Shopify CSV samples for China wholesale (1688/Taobao/AliExpress) & Meituan/Dianping POI Apify Actors"
-echo "✅ Published public SEO sample repo: ${REPO_NAME}"
+  --description "Examples, n8n workflow and 28-column Shopify CSV samples for China wholesale (1688/Taobao/AliExpress) & Meituan/Dianping POI Apify Actors"
+
+gh repo edit "${REPO_NAME}" \
+  --add-topic "1688-scraper,taobao-scraper,aliexpress,shopify-csv,woocommerce,dropshipping,meituan,dianping,n8n-workflow,apify-actor"
+
+echo "✅ Published public SEO sample repo with topics: ${REPO_NAME}"
