@@ -1,0 +1,124 @@
+{
+  "shopId": "H6jEARbpZrXRecCg",
+  "shopUrl": "https://www.dianping.com/shop/H6jEARbpZrXRecCg",
+  "source": "venue",
+  "district": "西城区",
+  "areaName": "西城区",
+  "name": "北京全聚德(和平门店)",
+  "category": "烤鸭",
+  "address": "前门西大街14号楼",
+  "metroLine": "地铁2号线",
+  "openingNotice": "次日11:00开始营业",
+  "displayedStatus": "休息中",
+  "rating": "4.7",
+  "subScores": {
+    "口味": "4.7",
+    "环境": "4.8",
+    "服务": "4.8"
+  },
+  "reviewCount": "38936",
+  "averageSpend": "¥170/人",
+  "rankBadges": [
+    "西城区烤鸭销量榜 · 第1名"
+  ],
+  "facilities": [
+    "有包厢",
+    "有大桌"
+  ],
+  "recommendedDishes": [
+    {
+      "name": "全聚德精品烤鸭",
+      "recommendationCount": "575"
+    },
+    {
+      "name": "芥末鸭掌",
+      "recommendationCount": "231"
+    },
+    {
+      "name": "火燎鸭心",
+      "recommendationCount": "165"
+    },
+    {
+      "name": "盐水鸭肝",
+      "recommendationCount": "140"
+    },
+    {
+      "name": "川香鸭血旺",
+      "recommendationCount": "93"
+    },
+    {
+      "name": "全聚德盛世牡丹宴",
+      "recommendationCount": "92"
+    },
+    {
+      "name": "小鸭酥",
+      "recommendationCount": "77"
+    },
+    {
+      "name": "豌豆黄小鸭",
+      "recommendationCount": "70"
+    },
+    {
+      "name": "豌豆黄",
+      "recommendationCount": "44"
+    },
+    {
+      "name": "老北京炙子烤肉",
+      "recommendationCount": "43"
+    }
+  ],
+  "deals": [
+    {
+      "title": "【非遗烤鸭节】100元代金券\n今日可用\n指定商品可用\n随时退\n过期自动退",
+      "price": "90.44",
+      "discount": "9.1折",
+      "availability": [
+        "今日可用",
+        "指定商品可用"
+      ],
+      "refundRules": [
+        "随时退",
+        "过期自动退"
+      ]
+    },
+    {
+      "title": "【非遗烤鸭节】100元代金券今日可用指定商品可用随时退过期自动退",
+      "price": "93.3",
+      "discount": "9.4折",
+      "availability": [
+        "今日可用",
+        "指定商品可用"
+      ],
+      "refundRules": [
+        "随时退",
+        "过期自动退"
+      ]
+    },
+    {
+      "title": "全聚德优享2人餐（A款）",
+      "price": "480",
+      "originalPrice": "￥568.6",
+      "discount": "8.5折",
+      "availability": [],
+      "refundRules": [
+        "随时退",
+        "过期自动退"
+      ]
+    },
+    {
+      "title": "【玛雅专享】全聚德优享3人餐",
+      "price": "798",
+      "originalPrice": "￥936.4",
+      "discount": "8.6折",
+      "availability": [],
+      "refundRules": [
+        "随时退",
+        "过期自动退"
+      ]
+    }
+  ],
+  "coverImages": [
+    "https://img.meituan.net/content/a6a83080e05a5b6f2c1b97e529d437e8153089.jpg%40750w_1e_1l%7Cwatermark%3D0.webp",
+    "https://p0.meituan.net/deal/4aba3c490f58d25272cf1a2eac4906571087260.jpg%40168w_168h_1e_1c_1l%7Cwatermark%3D0"
+  ]
+}
