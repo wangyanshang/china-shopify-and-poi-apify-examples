@@ -1,0 +1,8 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+shopify_products.csv
+woocommerce_products.csv
+*.local.json
